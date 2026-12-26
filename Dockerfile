@@ -1,22 +1,25 @@
-FROM node:20-slim
+FROM node:24-slim
+
+# Bun is the canonical package manager for this repo (see "packageManager"
+# in package.json + bun.lock). Copy in the exact pinned Bun release.
+COPY --from=oven/bun:1.5.0-slim /usr/local/bin/bun /usr/local/bin/bun
 
 WORKDIR /app
 
-# Copy package files
-COPY package.json package-lock.json* ./
+# Install dependencies from the frozen lockfile first (better layer caching).
+# --ignore-scripts: skip the prepare/build hook here; we build explicitly below.
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile --ignore-scripts
 
-# Install dependencies
-RUN npm ci --ignore-scripts 2>/dev/null || npm install --ignore-scripts
-
-# Copy source
+# Copy source (.dockerignore keeps host node_modules/ and dist/ out)
 COPY . .
 
-# Build
-RUN npx tsc && node scripts/copy-assets.mjs 2>/dev/null || true
+# Build dist/ (tsc + copy-assets)
+RUN bun run build
 
-# Environment defaults
-ENV PORT=16384
+# Environment defaults (set after install so devDependencies are present)
 ENV NODE_ENV=production
+ENV PORT=16384
 
 # Expose the single port (bridge + MCP)
 EXPOSE 16384

@@ -21,7 +21,7 @@ Use it to see connected Roblox clients, inspect scripts, run tools, view server 
 - **Code Execution** — Run Lua code and fetch data from the game client.
 - **Script Inspection** — Decompile scripts and search across all sources.
 - **Instance Search** — CSS-like selectors and hierarchy trees.
-- **Remote Spy** — Intercept, log, block, and ignore Remotes/Bindables via [Cobalt](https://github.com/notpoiu/cobalt). Basic remote inventory mode as fallback.
+- **Remote Diagnostics** — Read-only remote inventory: lists RemoteEvents/RemoteFunctions in ReplicatedStorage, Workspace, and Players without intercepting or altering game traffic.
 - **GUI Interaction** — Click buttons and type into text boxes.
 - **Screenshot** — Capture screenshots on Windows (OS-level) or any platform (client-side viewport capture). The AI receives actual images it can visually analyze.
 - **Multi-Client** — Connect multiple Roblox clients at once.

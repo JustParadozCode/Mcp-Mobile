@@ -17,7 +17,13 @@ function sleep(ms) {
 
 async function waitForServer() {
     let lastError;
-    for (let attempt = 0; attempt < 40; attempt += 1) {
+    // Generous budget: this file spawns a real server while the whole suite
+    // runs in parallel, so startup can be slow under load. Fail fast (with
+    // the server output) if the process exits before becoming ready.
+    for (let attempt = 0; attempt < 160; attempt += 1) {
+        if (server.exitCode !== null) {
+            throw new Error(`OAuth test server exited early with code ${server.exitCode}.\n${logs.slice(-3000)}`);
+        }
         try {
             const response = await fetch(`${baseUrl}/.well-known/oauth-protected-resource/mcp`);
             if (response.ok)
@@ -26,9 +32,9 @@ async function waitForServer() {
         catch (error) {
             lastError = error;
         }
-        await sleep(125);
+        await sleep(250);
     }
-    throw lastError || new Error("Timed out waiting for OAuth test server.");
+    throw new Error(`Timed out waiting for OAuth test server (${lastError?.message || "no response"}).\n${logs.slice(-3000)}`);
 }
 
 function form(values) {

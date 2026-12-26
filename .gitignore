@@ -1,5 +1,4 @@
-# Build artifacts
-dist/
+# dist/ is tracked in this repo (shipped build artifact) — do not ignore it.
 
 # Dependencies
 node_modules/
