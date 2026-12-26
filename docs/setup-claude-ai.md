@@ -178,7 +178,7 @@ Once connected, Claude sees these tools (all require an active Roblox client unl
 | `scan-anticheat` | Detect kick/ban, speed checks, executor detection, etc. |
 | `anticheat-bypass` | Generate a tailored bypass script (review before running). |
 | `decrypt-remote` | Find, hook, and capture encrypted RemoteEvents/Functions. |
-| `remote-spy` | Inspect/control the Cobalt remote spy (block/unblock/ignore). |
+| `remote-spy` | Read-only remote inventory diagnostics (status/list). |
 | `click-button` | Fire a TextButton/ImageButton's GUI signals. |
 | `type-text-box` | Enter text into a TextBox (keystrokes or direct set). |
 | `client-screenshot` | In-game viewport screenshot (any platform). |

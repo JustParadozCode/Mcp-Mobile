@@ -153,7 +153,7 @@ Most MCP tools work on mobile with fallbacks when executor-specific functions ar
 | `screenshot-window` | Yes | Windows capture on desktop, client-side on mobile |
 | `client-screenshot` | Yes | Cross-platform viewport capture, AI sees the image |
 | `semantic-search-scripts` | Yes | Requires script sources + embedding service |
-| `remote-spy` | Yes | Cobalt full mode; basic inventory fallback |
+| `remote-spy` | Yes | Read-only remote inventory (self-contained, no external spy) |
 | `get-player-state` | Yes | Position, stats, inventory, nearby NPCs |
 | `get-game-guis` | Yes | Visible GUIs with buttons, labels, text boxes |
 | `trace-game-activity` | Yes | Observes state changes over a time window |
