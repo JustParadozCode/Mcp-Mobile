@@ -23,6 +23,10 @@ export function requiresLocalAdmin(req, pathname) {
         return true;
     if (pathname === "/api/server-logs" && req.method === "DELETE")
         return true;
+    // Client-setup actions spawn installers and write executor autoexec files,
+    // so mutations require the local admin token (GET panel data stays readable).
+    if (pathname === "/api/client-setup" && req.method === "POST")
+        return true;
     return pathname === "/api/scripts/source" && req.method === "PUT";
 }
 async function walk(dir) {

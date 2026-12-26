@@ -80,11 +80,13 @@ export default function register(server) {
                             ],
                         };
                     }
+                    // URL fetch failed — return the URL as text so Claude at least has it
                     return {
                         content: [{ type: "text", text: `Screenshot URL: ${payload.imageUrl}` }],
                     };
                 }
-            } catch {
+            }
+            catch {
                 // Not a JSON imageUrl response, fall through
             }
         }
